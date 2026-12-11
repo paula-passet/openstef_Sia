@@ -462,6 +462,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="openstef_core.utils.pandas.html">pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="openstef_core.utils.pandas.as_float_series.html">as_float_series</a></li>
 <li class="toctree-l4"><a class="reference internal" href="openstef_core.utils.pandas.combine_timeseries_indexes.html">combine_timeseries_indexes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="openstef_core.utils.pandas.nan_aware_weighted_mean.html">nan_aware_weighted_mean</a></li>
 <li class="toctree-l4"><a class="reference internal" href="openstef_core.utils.pandas.normalize_to_unit_sum.html">normalize_to_unit_sum</a></li>
@@ -505,6 +506,7 @@
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.ModelLoadingError.html">ModelLoadingError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.ModelNotFoundError.html">ModelNotFoundError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.NotFittedError.html">NotFittedError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.OpenSTEFVersionCompatibilityError.html">OpenSTEFVersionCompatibilityError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.PredictError.html">PredictError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.TimeSeriesValidationError.html">TimeSeriesValidationError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="openstef_core.exceptions.UnreachableStateError.html">UnreachableStateError</a></li>
@@ -1293,13 +1295,16 @@ package to provide clear error reporting and handling for common failure cases.<
 <tr class="row-odd"><td><p><a class="reference internal" href="openstef_core.exceptions.NotFittedError.html#openstef_core.exceptions.NotFittedError" title="openstef_core.exceptions.NotFittedError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NotFittedError</span></code></a>(component_class)</p></td>
 <td><p>Exception raised when a model or a transform is used before being fitted.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="openstef_core.exceptions.PredictError.html#openstef_core.exceptions.PredictError" title="openstef_core.exceptions.PredictError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PredictError</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="openstef_core.exceptions.OpenSTEFVersionCompatibilityError.html#openstef_core.exceptions.OpenSTEFVersionCompatibilityError" title="openstef_core.exceptions.OpenSTEFVersionCompatibilityError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OpenSTEFVersionCompatibilityError</span></code></a>(run_id, ...)</p></td>
+<td><p>Exception raised when an MLflow model was created with an incompatible OpenSTEF version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="openstef_core.exceptions.PredictError.html#openstef_core.exceptions.PredictError" title="openstef_core.exceptions.PredictError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PredictError</span></code></a></p></td>
 <td><p>Exception raised for errors during forecasting operations.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="openstef_core.exceptions.TimeSeriesValidationError.html#openstef_core.exceptions.TimeSeriesValidationError" title="openstef_core.exceptions.TimeSeriesValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimeSeriesValidationError</span></code></a>(message)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="openstef_core.exceptions.TimeSeriesValidationError.html#openstef_core.exceptions.TimeSeriesValidationError" title="openstef_core.exceptions.TimeSeriesValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimeSeriesValidationError</span></code></a>(message)</p></td>
 <td><p>Exception raised for validation errors in time series datasets.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="openstef_core.exceptions.UnreachableStateError.html#openstef_core.exceptions.UnreachableStateError" title="openstef_core.exceptions.UnreachableStateError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnreachableStateError</span></code></a>(message)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="openstef_core.exceptions.UnreachableStateError.html#openstef_core.exceptions.UnreachableStateError" title="openstef_core.exceptions.UnreachableStateError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnreachableStateError</span></code></a>(message)</p></td>
 <td><p>Exception raised when a code path that should be unreachable is executed.</p></td>
 </tr>
 </tbody>
