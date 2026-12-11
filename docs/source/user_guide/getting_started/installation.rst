@@ -233,6 +233,10 @@ The ``openstef`` meta-package (and its ``[all]`` extra) always selects the CPU b
 For GPU, install the component package directly with its ``[gpu]`` extra. GPU wheels are
 published for Linux and Windows with CUDA; there is no GPU build for macOS.
 
+The ``openstef-models`` ``[xgb-cpu]`` and ``[xgb-gpu]`` extras require XGBoost 3.2 or newer
+(``xgboost``/``xgboost-cpu`` ``>=3.2,<4``) for pandas 3 compatibility. Environments pinned to
+an older XGBoost 3.x release must upgrade.
+
 Feature extras are additive — combine as many as you need:
 
 .. list-table:: Optional feature extras
