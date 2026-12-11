@@ -140,7 +140,7 @@ gaps. OpenSTEF provides two purpose-built models for this:
        decommissioned)
      - Constant zero across all horizons and quantiles. With
        ``predict_median=True``, the median of recent measurements instead
-       (over the trailing ``median_window``; ``None`` uses all measurements).
+       (limited by ``median_window``; all measurements when unset).
    * - :class:`~openstef_models.models.forecasting.constant_quantile_forecaster.ConstantQuantileForecaster`
      - Data is so sparse that a time-aware forecast is impossible
      - Constant quantile values derived from whatever training data is
@@ -159,8 +159,9 @@ when building the workflow.
    :class:`~openstef_models.presets.ForecastingWorkflowConfig`. The name is
    different to make its operational meaning clearer in configuration:
    "should the flatliner predict a non-zero value (the median) instead of
-   the default zero." The preset also sets the flatliner's ``median_window``
-   to ``flatliner_threshold``, so the median tracks the current flatline level.
+   the default zero." The preset sets the median window to
+   ``flatliner_threshold``, so the predicted value follows the recent
+   flatline level rather than the median of all history.
 
 How Selection Actually Works
 ----------------------------
