@@ -130,6 +130,8 @@ When model reuse is active and a valid model is found, the workflow raises a :cl
 
 Model selection can also be enabled: when a new model is trained, its performance is compared against the existing model using a configurable metric. The old model receives a penalty factor (``model_selection_old_model_penalty``) to bias selection toward fresher models.
 
+Stored models are tagged with the OpenSTEF version that produced them (the ``openstef_version`` tag). The callback only reuses a stored model whose version is compatible with the installed OpenSTEF version; otherwise the workflow trains a new model. Loading an incompatible model raises :class:`~openstef_core.exceptions.OpenSTEFVersionCompatibilityError` (a subclass of ``ModelLoadingError``); during model selection the callback catches this error, logs a warning, and skips the comparison.
+
 For details on how this integrates with scheduled retraining in production, see :doc:`/user_guide/guides/deployment`.
 
 Connecting the Pieces
