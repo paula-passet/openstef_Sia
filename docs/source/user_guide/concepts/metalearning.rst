@@ -100,6 +100,17 @@ where :math:`\hat{y}` is the final combined forecast, :math:`\hat{y}_i` is the p
 
 This approach is adaptive: during stable periods the combiner may assign 80% weight to the tree-based model, while near historical peaks it shifts weight toward the linear model. The tutorial at :doc:`/tutorials/ensemble_forecasting` demonstrates how to visualize these weight dynamics.
 
+You can also plot the learned weights yourself. :meth:`~openstef_meta.models.ensemble_forecasting_model.EnsembleForecastingModel.predict_with_contributions` returns the forecast and the per-model contributions from a single pass. :class:`~openstef_models.explainability.ModelContributionsPlotter` then draws the ensemble prediction above a stacked area chart of each base model's weight:
+
+.. code-block:: python
+
+   from openstef_core.types import Q
+   from openstef_models.explainability import ModelContributionsPlotter
+
+   forecast, model_weights = model.predict_with_contributions(data, forecast_start=<forecast_start>)
+   fig = ModelContributionsPlotter.plot_stacked_area(model_weights, forecast=forecast, quantile=Q(0.5))
+   fig.show()
+
 StackingCombiner
 ^^^^^^^^^^^^^^^^
 
