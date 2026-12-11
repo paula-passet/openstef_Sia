@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -37,10 +37,10 @@
     <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=3f5a9049" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
     <script src="_static/documentation_options.js?v=7026087e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -48,7 +48,6 @@
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=97f0b27d"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.esm.min.mjs";
 
 
@@ -57,173 +56,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -268,6 +105,32 @@ let darkTheme = isDarkTheme();
 let modal = null;
 let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
 
 const runMermaid = async (rerun) => {
     console.log("Running mermaid diagrams, rerun =", rerun);
@@ -275,7 +138,15 @@ const runMermaid = async (rerun) => {
     let all_mermaids = document.querySelectorAll(".mermaid");
 
     if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
         all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
             if(!el.hasAttribute("data-original-code")) {
                 // store original code
                 // console.log(`Storing original code for first run: `, el.innerHTML);
@@ -292,42 +163,100 @@ const runMermaid = async (rerun) => {
                 el.setAttribute('data-original-code', el.innerHTML);
             }
         });
-        await mermaid.run();
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
     }
 
     all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
                 setTimeout(() => runMermaid(false), 200);
                 return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
             }
+            addZoomToSvgs(svgs);
         }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
+    } else if(mermaids_active.length !== mermaids_processed.length) {
         // Wait for mermaid to process all diagrams
         setTimeout(() => runMermaid(false), 200);
         return;
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -350,7 +279,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -361,12 +290,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -386,8 +309,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -399,7 +322,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -411,9 +334,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -436,8 +359,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -447,10 +373,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -475,10 +399,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -486,7 +408,7 @@ window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.21.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -954,6 +876,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_core.types.LeadTime.html#openstef_core.types.LeadTime.__init__">(openstef_core.types.LeadTime method)</a>
 </li>
+        <li><a href="api/generated/openstef_foundation_models.inference.InferenceBackend.html#openstef_foundation_models.inference.InferenceBackend.__init__">(openstef_foundation_models.inference.InferenceBackend method)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1037,9 +961,15 @@ window.runMermaid = runMermaid;</script>
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.backend">backend (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.presets.BackendConfig.html#openstef_foundation_models.presets.BackendConfig">BackendConfig (in module openstef_foundation_models.presets)</a>
+</li>
       <li><a href="api/generated/openstef_beam.backtesting.BacktestConfig.html#openstef_beam.backtesting.BacktestConfig">BacktestConfig (class in openstef_beam.backtesting)</a>
 </li>
       <li><a href="api/generated/openstef_beam.backtesting.BacktestPipeline.html#openstef_beam.backtesting.BacktestPipeline">BacktestPipeline (class in openstef_beam.backtesting)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.Chronos2.html#openstef_foundation_models.models.Chronos2.BASE">BASE (openstef_foundation_models.models.Chronos2 attribute)</a>
 </li>
       <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.base_models">base_models (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
@@ -1051,10 +981,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_core.mixins.BatchPredictor.html#openstef_core.mixins.BatchPredictor">BatchPredictor (class in openstef_core.mixins)</a>
 </li>
-      <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkTarget.html#openstef_beam.benchmarking.BenchmarkTarget.benchmark_end">benchmark_end (openstef_beam.benchmarking.BenchmarkTarget attribute)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkTarget.html#openstef_beam.benchmarking.BenchmarkTarget.benchmark_end">benchmark_end (openstef_beam.benchmarking.BenchmarkTarget attribute)</a>
+</li>
       <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkTarget.html#openstef_beam.benchmarking.BenchmarkTarget.benchmark_start">benchmark_start (openstef_beam.benchmarking.BenchmarkTarget attribute)</a>
 </li>
       <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkCallback.html#openstef_beam.benchmarking.BenchmarkCallback">BenchmarkCallback (class in openstef_beam.benchmarking)</a>
@@ -1071,19 +1001,33 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkTarget.html#openstef_beam.benchmarking.BenchmarkTarget">BenchmarkTarget (class in openstef_beam.benchmarking)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.build">build() (openstef_foundation_models.presets.OnnxBackendConfig method)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.cache_dir">cache_dir (openstef_foundation_models.inference.CoreMLProvider attribute)</a>
+</li>
       <li><a href="api/generated/openstef_models.workflows.CustomComponentSplitWorkflow.html#openstef_models.workflows.CustomComponentSplitWorkflow.callbacks">callbacks (openstef_models.workflows.CustomComponentSplitWorkflow attribute)</a>
 
       <ul>
         <li><a href="api/generated/openstef_models.workflows.CustomForecastingWorkflow.html#openstef_models.workflows.CustomForecastingWorkflow.callbacks">(openstef_models.workflows.CustomForecastingWorkflow attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.checkpoint">checkpoint (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.Chronos2.html#openstef_foundation_models.models.Chronos2.checkpoint">checkpoint() (openstef_foundation_models.models.Chronos2 method)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.CheckpointVariant.html#openstef_foundation_models.models.CheckpointVariant">CheckpointVariant (class in openstef_foundation_models.models)</a>
+</li>
       <li><a href="api/generated/openstef_models.utils.data_split.chronological_train_test_split.html#openstef_models.utils.data_split.chronological_train_test_split">chronological_train_test_split() (in module openstef_models.utils.data_split)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.Chronos2.html#openstef_foundation_models.models.Chronos2">Chronos2 (class in openstef_foundation_models.models)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.chronos2_hyperparams">chronos2_hyperparams (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       <li><a href="api/generated/openstef_core.mixins.HyperParams.html#openstef_core.mixins.HyperParams.clear_tuning_ranges">clear_tuning_ranges() (openstef_core.mixins.HyperParams method)</a>
 </li>
@@ -1093,6 +1037,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.clip_features">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.inference.InferenceBackend.html#openstef_foundation_models.inference.InferenceBackend.close">close() (openstef_foundation_models.inference.InferenceBackend method)</a>
+</li>
       <li><a href="api/generated/openstef_meta.utils.combine_forecast_input_datasets.html#openstef_meta.utils.combine_forecast_input_datasets">combine_forecast_input_datasets() (in module openstef_meta.utils)</a>
 
       <ul>
@@ -1139,10 +1085,14 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_models.models.ComponentSplittingModel.html#openstef_models.models.ComponentSplittingModel">ComponentSplittingModel (class in openstef_models.models)</a>
 </li>
-      <li><a href="api/generated/openstef_core.datasets.VersionedTimeSeriesDataset.html#openstef_core.datasets.VersionedTimeSeriesDataset.concat">concat() (openstef_core.datasets.VersionedTimeSeriesDataset class method)</a>
+      <li><a href="api/generated/openstef_beam.evaluation.evaluation_helper.compute_symmetric_quantile_metrics.html#openstef_beam.evaluation.evaluation_helper.compute_symmetric_quantile_metrics">compute_symmetric_quantile_metrics() (in module openstef_beam.evaluation.evaluation_helper)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.compute_units">compute_units (openstef_foundation_models.inference.CoreMLProvider attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_core.datasets.VersionedTimeSeriesDataset.html#openstef_core.datasets.VersionedTimeSeriesDataset.concat">concat() (openstef_core.datasets.VersionedTimeSeriesDataset class method)</a>
+</li>
       <li><a href="api/generated/openstef_beam.backtesting.BacktestPipeline.html#openstef_beam.backtesting.BacktestPipeline.config">config (openstef_beam.backtesting.BacktestPipeline attribute)</a>
 
       <ul>
@@ -1167,6 +1117,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.copy_with">copy_with() (openstef_core.datasets.TimeSeriesDataset method)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider">CoreMLProvider (class in openstef_foundation_models.inference)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.inference.CpuProvider.html#openstef_foundation_models.inference.CpuProvider">CpuProvider (class in openstef_foundation_models.inference)</a>
+</li>
       <li><a href="api/generated/openstef_meta.presets.create_ensemble_forecasting_workflow.html#openstef_meta.presets.create_ensemble_forecasting_workflow">create_ensemble_forecasting_workflow() (in module openstef_meta.presets)</a>
 
       <ul>
@@ -1175,9 +1129,13 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="api/generated/openstef_core.datasets.ForecastInputDataset.html#openstef_core.datasets.ForecastInputDataset.create_forecast_range">create_forecast_range() (openstef_core.datasets.ForecastInputDataset method)</a>
 </li>
-      <li><a href="api/generated/openstef_models.presets.create_forecasting_workflow.html#openstef_models.presets.create_forecasting_workflow">create_forecasting_workflow() (in module openstef_models.presets)</a>
+      <li><a href="api/generated/openstef_foundation_models.presets.create_forecasting_workflow.html#openstef_foundation_models.presets.create_forecasting_workflow">create_forecasting_workflow() (in module openstef_foundation_models.presets)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_foundation_models.presets.forecasting_workflow.create_forecasting_workflow.html#openstef_foundation_models.presets.forecasting_workflow.create_forecasting_workflow">(in module openstef_foundation_models.presets.forecasting_workflow)</a>
+</li>
+        <li><a href="api/generated/openstef_models.presets.create_forecasting_workflow.html#openstef_models.presets.create_forecasting_workflow">(in module openstef_models.presets)</a>
+</li>
         <li><a href="api/generated/openstef_models.presets.forecasting_workflow.create_forecasting_workflow.html#openstef_models.presets.forecasting_workflow.create_forecasting_workflow">(in module openstef_models.presets.forecasting_workflow)</a>
 </li>
       </ul></li>
@@ -1199,6 +1157,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_beam.metrics.metrics_probabilistic.crps.html#openstef_beam.metrics.metrics_probabilistic.crps">(in module openstef_beam.metrics.metrics_probabilistic)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.inference.CudaProvider.html#openstef_foundation_models.inference.CudaProvider">CudaProvider (class in openstef_foundation_models.inference)</a>
+</li>
       <li><a href="api/generated/openstef_models.workflows.CustomComponentSplitWorkflow.html#openstef_models.workflows.CustomComponentSplitWorkflow">CustomComponentSplitWorkflow (class in openstef_models.workflows)</a>
 </li>
       <li><a href="api/generated/openstef_models.workflows.CustomForecastingWorkflow.html#openstef_models.workflows.CustomForecastingWorkflow">CustomForecastingWorkflow (class in openstef_models.workflows)</a>
@@ -1245,6 +1205,14 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.detect_non_zero_flatliner">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.inference.CudaProvider.html#openstef_foundation_models.inference.CudaProvider.device_id">device_id (openstef_foundation_models.inference.CudaProvider attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.device_id">(openstef_foundation_models.inference.TensorRTProvider attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.models.CheckpointVariant.html#openstef_foundation_models.models.CheckpointVariant.DYNAMIC">DYNAMIC (openstef_foundation_models.models.CheckpointVariant attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -1264,6 +1232,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_core.datasets.EnergyComponentDataset.html#openstef_core.datasets.EnergyComponentDataset">EnergyComponentDataset (class in openstef_core.datasets)</a>
 </li>
       <li><a href="api/generated/openstef_core.types.EnergyComponentType.html#openstef_core.types.EnergyComponentType">EnergyComponentType (class in openstef_core.types)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.engine_cache_dir">engine_cache_dir (openstef_foundation_models.inference.TensorRTProvider attribute)</a>
 </li>
       <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.ensemble_type">ensemble_type (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
@@ -1293,9 +1263,11 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_models.utils.feature_selection.ExcludeRegex.html#openstef_models.utils.feature_selection.ExcludeRegex">ExcludeRegex() (in module openstef_models.utils.feature_selection)</a>
 </li>
-      <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.experiment_tags">experiment_tags (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.experiment_tags">experiment_tags (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.experiment_tags">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.experiment_tags">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.workflows.CustomForecastingWorkflow.html#openstef_models.workflows.CustomForecastingWorkflow.experiment_tags">(openstef_models.workflows.CustomForecastingWorkflow attribute)</a>
@@ -1334,6 +1306,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_models.explainability.FeatureImportancePlotter.html#openstef_models.explainability.FeatureImportancePlotter">FeatureImportancePlotter (class in openstef_models.explainability)</a>
 </li>
       <li><a href="api/generated/openstef_core.transforms.TimeSeriesTransform.html#openstef_core.transforms.TimeSeriesTransform.features_added">features_added() (openstef_core.transforms.TimeSeriesTransform method)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.CheckpointVariant.html#openstef_foundation_models.models.CheckpointVariant.filename_suffix">filename_suffix (openstef_foundation_models.models.CheckpointVariant property)</a>
 </li>
       <li><a href="api/generated/openstef_beam.benchmarking.target_provider.filter_away_flatline_chunks.html#openstef_beam.benchmarking.target_provider.filter_away_flatline_chunks">filter_away_flatline_chunks() (in module openstef_beam.benchmarking.target_provider)</a>
 </li>
@@ -1425,11 +1399,17 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_models.models.ForecastingModel.html#openstef_models.models.ForecastingModel">ForecastingModel (class in openstef_models.models)</a>
 </li>
-      <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig">ForecastingWorkflowConfig (class in openstef_models.presets)</a>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig">ForecastingWorkflowConfig (class in openstef_foundation_models.presets)</a>
+
+      <ul>
+        <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig">(class in openstef_models.presets)</a>
 </li>
+      </ul></li>
       <li><a href="api/generated/openstef_core.datasets.ForecastInputDataset.html#openstef_core.datasets.ForecastInputDataset">ForecastInputDataset (class in openstef_core.datasets)</a>
 </li>
       <li><a href="api/generated/openstef_core.types.Quantile.html#openstef_core.types.Quantile.format">format() (openstef_core.types.Quantile method)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.fp16">fp16 (openstef_foundation_models.inference.TensorRTProvider attribute)</a>
 </li>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.frequency_matches">frequency_matches() (openstef_core.datasets.TimeSeriesDataset method)</a>
 </li>
@@ -1563,6 +1543,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_beam.evaluation.EvaluationSubsetReport.html#openstef_beam.evaluation.EvaluationSubsetReport.get_windowed_metrics">get_windowed_metrics() (openstef_beam.evaluation.EvaluationSubsetReport method)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.inference.SessionOptionsConfig.html#openstef_foundation_models.inference.SessionOptionsConfig.graph_optimization_level">graph_optimization_level (openstef_foundation_models.inference.SessionOptionsConfig attribute)</a>
+</li>
       <li><a href="api/generated/openstef_beam.analysis.AnalysisScope.html#openstef_beam.analysis.AnalysisScope.group_name">group_name (openstef_beam.analysis.AnalysisScope attribute)</a>
 
       <ul>
@@ -1614,6 +1596,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.horizons">horizons (openstef_core.datasets.TimeSeriesDataset property)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.horizons">(openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.horizons">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.horizons">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
@@ -1647,11 +1631,15 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_beam.metrics.ConfusionMatrix.html#openstef_beam.metrics.ConfusionMatrix.ineffective_true_positives">ineffective_true_positives (openstef_beam.metrics.ConfusionMatrix attribute)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.inference.InferenceBackend.html#openstef_foundation_models.inference.InferenceBackend">InferenceBackend (class in openstef_foundation_models.inference)</a>
+</li>
       <li><a href="api/generated/openstef_beam.benchmarking.InMemoryBenchmarkStorage.html#openstef_beam.benchmarking.InMemoryBenchmarkStorage">InMemoryBenchmarkStorage (class in openstef_beam.benchmarking)</a>
 </li>
       <li><a href="api/generated/openstef_core.datasets.ForecastInputDataset.html#openstef_core.datasets.ForecastInputDataset.input_data">input_data() (openstef_core.datasets.ForecastInputDataset method)</a>
 </li>
       <li><a href="api/generated/openstef_core.exceptions.InsufficientlyCompleteError.html#openstef_core.exceptions.InsufficientlyCompleteError">InsufficientlyCompleteError (class in openstef_core.exceptions)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.inference.SessionOptionsConfig.html#openstef_foundation_models.inference.SessionOptionsConfig.inter_op_num_threads">inter_op_num_threads (openstef_foundation_models.inference.SessionOptionsConfig attribute)</a>
 </li>
       <li><a href="api/generated/openstef_core.utils.interpolate_quantiles.html#openstef_core.utils.interpolate_quantiles">interpolate_quantiles() (in module openstef_core.utils)</a>
 
@@ -1659,12 +1647,14 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_core.utils.numpy.interpolate_quantiles.html#openstef_core.utils.numpy.interpolate_quantiles">(in module openstef_core.utils.numpy)</a>
 </li>
       </ul></li>
-      <li><a href="api/generated/openstef_core.exceptions.InvalidColumnTypeError.html#openstef_core.exceptions.InvalidColumnTypeError">InvalidColumnTypeError (class in openstef_core.exceptions)</a>
+      <li><a href="api/generated/openstef_foundation_models.inference.SessionOptionsConfig.html#openstef_foundation_models.inference.SessionOptionsConfig.intra_op_num_threads">intra_op_num_threads (openstef_foundation_models.inference.SessionOptionsConfig attribute)</a>
 </li>
-      <li><a href="api/generated/openstef_models.transforms.general.sample_weighter.inverse_frequency_sample_weight.html#openstef_models.transforms.general.sample_weighter.inverse_frequency_sample_weight">inverse_frequency_sample_weight() (in module openstef_models.transforms.general.sample_weighter)</a>
+      <li><a href="api/generated/openstef_core.exceptions.InvalidColumnTypeError.html#openstef_core.exceptions.InvalidColumnTypeError">InvalidColumnTypeError (class in openstef_core.exceptions)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/openstef_models.transforms.general.sample_weighter.inverse_frequency_sample_weight.html#openstef_models.transforms.general.sample_weighter.inverse_frequency_sample_weight">inverse_frequency_sample_weight() (in module openstef_models.transforms.general.sample_weighter)</a>
+</li>
       <li><a href="api/generated/openstef_core.utils.itertools.is_all_same.html#openstef_core.utils.itertools.is_all_same">is_all_same() (in module openstef_core.utils.itertools)</a>
 </li>
       <li><a href="api/generated/openstef_core.mixins.Predictor.html#openstef_core.mixins.Predictor.is_fitted">is_fitted (openstef_core.mixins.Predictor property)</a>
@@ -1703,9 +1693,19 @@ window.runMermaid = runMermaid;</script>
 <h2 id="K">K</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.kind">kind (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.kind">kind (openstef_foundation_models.inference.CoreMLProvider attribute)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.CpuProvider.html#openstef_foundation_models.inference.CpuProvider.kind">(openstef_foundation_models.inference.CpuProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.CudaProvider.html#openstef_foundation_models.inference.CudaProvider.kind">(openstef_foundation_models.inference.CudaProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.kind">(openstef_foundation_models.inference.TensorRTProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.kind">(openstef_foundation_models.presets.OnnxBackendConfig attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.kind">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.kind">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
@@ -1821,6 +1821,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_beam.evaluation.models.subset.merge_quantile_metrics.html#openstef_beam.evaluation.models.subset.merge_quantile_metrics">merge_quantile_metrics() (in module openstef_beam.evaluation.models.subset)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.inference.InferenceBackend.html#openstef_foundation_models.inference.InferenceBackend.metadata">metadata (openstef_foundation_models.inference.InferenceBackend property)</a>
+</li>
       <li><a href="api/generated/openstef_beam.benchmarking.SimpleTargetProvider.html#openstef_beam.benchmarking.SimpleTargetProvider.metrics">metrics (openstef_beam.benchmarking.SimpleTargetProvider attribute)</a>
 
       <ul>
@@ -1839,9 +1841,11 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.mlflow_storage">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
-      <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.model">model (openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.model">model (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.model">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_models.workflows.CustomComponentSplitWorkflow.html#openstef_models.workflows.CustomComponentSplitWorkflow.model">(openstef_models.workflows.CustomComponentSplitWorkflow attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.workflows.CustomForecastingWorkflow.html#openstef_models.workflows.CustomForecastingWorkflow.model">(openstef_models.workflows.CustomForecastingWorkflow attribute)</a>
@@ -1882,6 +1886,20 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_core.mixins.TransformPipeline.html#openstef_core.mixins.TransformPipeline.model_config">(openstef_core.mixins.TransformPipeline attribute)</a>
 </li>
+        <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.model_config">(openstef_foundation_models.inference.CoreMLProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.CpuProvider.html#openstef_foundation_models.inference.CpuProvider.model_config">(openstef_foundation_models.inference.CpuProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.CudaProvider.html#openstef_foundation_models.inference.CudaProvider.model_config">(openstef_foundation_models.inference.CudaProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.SessionOptionsConfig.html#openstef_foundation_models.inference.SessionOptionsConfig.model_config">(openstef_foundation_models.inference.SessionOptionsConfig attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.model_config">(openstef_foundation_models.inference.TensorRTProvider attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.model_config">(openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.model_config">(openstef_foundation_models.presets.OnnxBackendConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.model_config">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.explainability.FeatureImportancePlotter.html#openstef_models.explainability.FeatureImportancePlotter.model_config">(openstef_models.explainability.FeatureImportancePlotter attribute)</a>
@@ -1901,9 +1919,13 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.workflows.CustomForecastingWorkflow.html#openstef_models.workflows.CustomForecastingWorkflow.model_config">(openstef_models.workflows.CustomForecastingWorkflow attribute)</a>
 </li>
       </ul></li>
-      <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.model_id">model_id (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.model_format">model_format (openstef_foundation_models.inference.CoreMLProvider attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.model_id">model_id (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.model_id">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.model_id">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.workflows.CustomComponentSplitWorkflow.html#openstef_models.workflows.CustomComponentSplitWorkflow.model_id">(openstef_models.workflows.CustomComponentSplitWorkflow attribute)</a>
@@ -2075,6 +2097,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_beam.evaluation.html#module-openstef_beam.evaluation">openstef_beam.evaluation</a>
 </li>
+        <li><a href="api/generated/openstef_beam.evaluation.evaluation_helper.html#module-openstef_beam.evaluation.evaluation_helper">openstef_beam.evaluation.evaluation_helper</a>
+</li>
         <li><a href="api/generated/openstef_beam.evaluation.evaluation_pipeline.html#module-openstef_beam.evaluation.evaluation_pipeline">openstef_beam.evaluation.evaluation_pipeline</a>
 </li>
         <li><a href="api/generated/openstef_beam.evaluation.metric_providers.html#module-openstef_beam.evaluation.metric_providers">openstef_beam.evaluation.metric_providers</a>
@@ -2145,7 +2169,37 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_core.utils.pandas.html#module-openstef_core.utils.pandas">openstef_core.utils.pandas</a>
 </li>
+        <li><a href="api/generated/openstef_core.utils.path.html#module-openstef_core.utils.path">openstef_core.utils.path</a>
+</li>
         <li><a href="api/generated/openstef_core.utils.pydantic.html#module-openstef_core.utils.pydantic">openstef_core.utils.pydantic</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.html#module-openstef_foundation_models.inference">openstef_foundation_models.inference</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.backend.html#module-openstef_foundation_models.inference.backend">openstef_foundation_models.inference.backend</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.onnx_backend.html#module-openstef_foundation_models.inference.onnx_backend">openstef_foundation_models.inference.onnx_backend</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.provider_selection.html#module-openstef_foundation_models.inference.provider_selection">openstef_foundation_models.inference.provider_selection</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.providers.html#module-openstef_foundation_models.inference.providers">openstef_foundation_models.inference.providers</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.integrations.html#module-openstef_foundation_models.integrations">openstef_foundation_models.integrations</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.integrations.beam.html#module-openstef_foundation_models.integrations.beam">openstef_foundation_models.integrations.beam</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.models.html#module-openstef_foundation_models.models">openstef_foundation_models.models</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.models.catalog.html#module-openstef_foundation_models.models.catalog">openstef_foundation_models.models.catalog</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.models.checkpoint.html#module-openstef_foundation_models.models.checkpoint">openstef_foundation_models.models.checkpoint</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.models.forecasting.html#module-openstef_foundation_models.models.forecasting">openstef_foundation_models.models.forecasting</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.models.forecasting.chronos2_forecaster.html#module-openstef_foundation_models.models.forecasting.chronos2_forecaster">openstef_foundation_models.models.forecasting.chronos2_forecaster</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.html#module-openstef_foundation_models.presets">openstef_foundation_models.presets</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.forecasting_workflow.html#module-openstef_foundation_models.presets.forecasting_workflow">openstef_foundation_models.presets.forecasting_workflow</a>
 </li>
         <li><a href="api/generated/openstef_meta.models.html#module-openstef_meta.models">openstef_meta.models</a>
 </li>
@@ -2268,6 +2322,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.transforms.postprocessing.html#module-openstef_models.transforms.postprocessing">openstef_models.transforms.postprocessing</a>
 </li>
         <li><a href="api/generated/openstef_models.transforms.postprocessing.confidence_interval_applicator.html#module-openstef_models.transforms.postprocessing.confidence_interval_applicator">openstef_models.transforms.postprocessing.confidence_interval_applicator</a>
+</li>
+        <li><a href="api/generated/openstef_models.transforms.postprocessing.conformalized_quantile_calibrator.html#module-openstef_models.transforms.postprocessing.conformalized_quantile_calibrator">openstef_models.transforms.postprocessing.conformalized_quantile_calibrator</a>
 </li>
         <li><a href="api/generated/openstef_models.transforms.postprocessing.isotonic_quantile_calibrator.html#module-openstef_models.transforms.postprocessing.isotonic_quantile_calibrator">openstef_models.transforms.postprocessing.isotonic_quantile_calibrator</a>
 </li>
@@ -2442,6 +2498,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkCallbackManager.html#openstef_beam.benchmarking.BenchmarkCallbackManager.on_target_start">(openstef_beam.benchmarking.BenchmarkCallbackManager method)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig">OnnxBackendConfig (class in openstef_foundation_models.presets)</a>
+</li>
       <li>
     openstef
 
@@ -2800,6 +2858,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    openstef_beam.evaluation.evaluation_helper
+
+      <ul>
+        <li><a href="api/generated/openstef_beam.evaluation.evaluation_helper.html#module-openstef_beam.evaluation.evaluation_helper">module</a>
+</li>
+      </ul></li>
+      <li>
     openstef_beam.evaluation.evaluation_pipeline
 
       <ul>
@@ -3023,8 +3088,6 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_core.utils.itertools.html#module-openstef_core.utils.itertools">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     openstef_core.utils.multiprocessing
 
@@ -3047,10 +3110,117 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    openstef_core.utils.path
+
+      <ul>
+        <li><a href="api/generated/openstef_core.utils.path.html#module-openstef_core.utils.path">module</a>
+</li>
+      </ul></li>
+      <li>
     openstef_core.utils.pydantic
 
       <ul>
         <li><a href="api/generated/openstef_core.utils.pydantic.html#module-openstef_core.utils.pydantic">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.inference
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.html#module-openstef_foundation_models.inference">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.inference.backend
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.backend.html#module-openstef_foundation_models.inference.backend">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    openstef_foundation_models.inference.onnx_backend
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.onnx_backend.html#module-openstef_foundation_models.inference.onnx_backend">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.inference.provider_selection
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.provider_selection.html#module-openstef_foundation_models.inference.provider_selection">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.inference.providers
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.providers.html#module-openstef_foundation_models.inference.providers">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.integrations
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.integrations.html#module-openstef_foundation_models.integrations">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.integrations.beam
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.integrations.beam.html#module-openstef_foundation_models.integrations.beam">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.models
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.models.html#module-openstef_foundation_models.models">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.models.catalog
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.models.catalog.html#module-openstef_foundation_models.models.catalog">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.models.checkpoint
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.models.checkpoint.html#module-openstef_foundation_models.models.checkpoint">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.models.forecasting
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.models.forecasting.html#module-openstef_foundation_models.models.forecasting">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.models.forecasting.chronos2_forecaster
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.models.forecasting.chronos2_forecaster.html#module-openstef_foundation_models.models.forecasting.chronos2_forecaster">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.presets
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.presets.html#module-openstef_foundation_models.presets">module</a>
+</li>
+      </ul></li>
+      <li>
+    openstef_foundation_models.presets.forecasting_workflow
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.presets.forecasting_workflow.html#module-openstef_foundation_models.presets.forecasting_workflow">module</a>
 </li>
       </ul></li>
       <li>
@@ -3481,6 +3651,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    openstef_models.transforms.postprocessing.conformalized_quantile_calibrator
+
+      <ul>
+        <li><a href="api/generated/openstef_models.transforms.postprocessing.conformalized_quantile_calibrator.html#module-openstef_models.transforms.postprocessing.conformalized_quantile_calibrator">module</a>
+</li>
+      </ul></li>
+      <li>
     openstef_models.transforms.postprocessing.isotonic_quantile_calibrator
 
       <ul>
@@ -3692,6 +3869,8 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="api/generated/openstef_core.types.EnergyComponentType.html#openstef_core.types.EnergyComponentType.OTHER">OTHER (openstef_core.types.EnergyComponentType attribute)</a>
 </li>
+      <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.outlier_strictness_n_std">outlier_strictness_n_std (openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -3721,6 +3900,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_models.explainability.ContributionsPlotter.html#openstef_models.explainability.ContributionsPlotter.plot_heatmap">plot_heatmap() (openstef_models.explainability.ContributionsPlotter static method)</a>
 </li>
       <li><a href="api/generated/openstef_models.explainability.ContributionsPlotter.html#openstef_models.explainability.ContributionsPlotter.plot_waterfall">plot_waterfall() (openstef_models.explainability.ContributionsPlotter static method)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.policy">policy (openstef_foundation_models.presets.OnnxBackendConfig attribute)</a>
 </li>
       <li><a href="api/generated/openstef_models.models.BaseForecastingModel.html#openstef_models.models.BaseForecastingModel.postprocessing">postprocessing (openstef_models.models.BaseForecastingModel attribute)</a>
 
@@ -3810,6 +3991,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_beam.benchmarking.SimpleTargetProvider.html#openstef_beam.benchmarking.SimpleTargetProvider.profiles_path">profiles_path (openstef_beam.benchmarking.SimpleTargetProvider attribute)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.providers">providers (openstef_foundation_models.presets.OnnxBackendConfig attribute)</a>
+</li>
       <li><a href="api/generated/openstef_core.base_model.PydanticStringPrimitive.html#openstef_core.base_model.PydanticStringPrimitive">PydanticStringPrimitive (class in openstef_core.base_model)</a>
 </li>
   </ul></td>
@@ -3826,6 +4009,8 @@ window.runMermaid = runMermaid;</script>
 
       <ul>
         <li><a href="api/generated/openstef_core.datasets.ForecastDataset.html#openstef_core.datasets.ForecastDataset.quantiles">(openstef_core.datasets.ForecastDataset attribute)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.quantiles">(openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.quantiles">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
@@ -3864,6 +4049,12 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_beam.metrics.metrics_probabilistic.rcrps.html#openstef_beam.metrics.metrics_probabilistic.rcrps">(in module openstef_beam.metrics.metrics_probabilistic)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_beam.metrics.rcs.html#openstef_beam.metrics.rcs">rcs() (in module openstef_beam.metrics)</a>
+
+      <ul>
+        <li><a href="api/generated/openstef_beam.metrics.metrics_deterministic.rcs.html#openstef_beam.metrics.metrics_deterministic.rcs">(in module openstef_beam.metrics.metrics_deterministic)</a>
+</li>
+      </ul></li>
       <li><a href="api/generated/openstef_beam.benchmarking.read_evaluation_reports.html#openstef_beam.benchmarking.read_evaluation_reports">read_evaluation_reports() (in module openstef_beam.benchmarking)</a>
 
       <ul>
@@ -3885,6 +4076,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_core.base_model.read_yaml_config.html#openstef_core.base_model.read_yaml_config">read_yaml_config() (in module openstef_core.base_model)</a>
 </li>
       <li><a href="api/generated/openstef_beam.metrics.PrecisionRecall.html#openstef_beam.metrics.PrecisionRecall.recall">recall (openstef_beam.metrics.PrecisionRecall attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.CheckpointVariant.html#openstef_foundation_models.models.CheckpointVariant.recommended">recommended() (openstef_foundation_models.models.CheckpointVariant class method)</a>
 </li>
       <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.relative_humidity_column">relative_humidity_column (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 
@@ -3931,6 +4124,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_beam.evaluation.EvaluationPipeline.html#openstef_beam.evaluation.EvaluationPipeline.run">(openstef_beam.evaluation.EvaluationPipeline method)</a>
 </li>
+        <li><a href="api/generated/openstef_foundation_models.inference.InferenceBackend.html#openstef_foundation_models.inference.InferenceBackend.run">(openstef_foundation_models.inference.InferenceBackend method)</a>
+</li>
       </ul></li>
       <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkPipeline.html#openstef_beam.benchmarking.BenchmarkPipeline.run_analysis_for_target">run_analysis_for_target() (openstef_beam.benchmarking.BenchmarkPipeline method)</a>
 </li>
@@ -3961,6 +4156,8 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="api/generated/openstef_beam.benchmarking.BenchmarkContext.html#openstef_beam.benchmarking.BenchmarkContext.run_name">(openstef_beam.benchmarking.BenchmarkContext attribute)</a>
 </li>
+        <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.run_name">(openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.run_name">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.run_name">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
@@ -3981,6 +4178,8 @@ window.runMermaid = runMermaid;</script>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/openstef_beam.benchmarking.S3BenchmarkStorage.html#openstef_beam.benchmarking.S3BenchmarkStorage">S3BenchmarkStorage (class in openstef_beam.benchmarking)</a>
+</li>
+      <li><a href="api/generated/openstef_core.utils.path.safe_path_join.html#openstef_core.utils.path.safe_path_join">safe_path_join() (in module openstef_core.utils.path)</a>
 </li>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.sample_interval">sample_interval (openstef_core.datasets.TimeSeriesDataset property)</a>
 
@@ -4034,25 +4233,31 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_models.models.BaseForecastingModel.html#openstef_models.models.BaseForecastingModel.score">score() (openstef_models.models.BaseForecastingModel method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.select_features">select_features() (openstef_core.datasets.TimeSeriesDataset method)</a>
 </li>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.select_horizon">select_horizon() (openstef_core.datasets.TimeSeriesDataset method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset.select_version">select_version() (openstef_core.datasets.TimeSeriesDataset method)</a>
 
       <ul>
         <li><a href="api/generated/openstef_core.datasets.VersionedTimeSeriesDataset.html#openstef_core.datasets.VersionedTimeSeriesDataset.select_version">(openstef_core.datasets.VersionedTimeSeriesDataset method)</a>
 </li>
       </ul></li>
-      <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.selected_features">selected_features (openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+      <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.selected_features">selected_features (openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
 
       <ul>
+        <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.selected_features">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.selected_features">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
       <li><a href="api/generated/openstef_models.mixins.ModelSerializer.html#openstef_models.mixins.ModelSerializer.serialize">serialize() (openstef_models.mixins.ModelSerializer method)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.presets.OnnxBackendConfig.html#openstef_foundation_models.presets.OnnxBackendConfig.session_options">session_options (openstef_foundation_models.presets.OnnxBackendConfig attribute)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.inference.SessionOptionsConfig.html#openstef_foundation_models.inference.SessionOptionsConfig">SessionOptionsConfig (class in openstef_foundation_models.inference)</a>
 </li>
       <li><a href="api/generated/openstef_core.testing.setup_notebook_logging.html#openstef_core.testing.setup_notebook_logging">setup_notebook_logging() (in module openstef_core.testing)</a>
 </li>
@@ -4063,6 +4268,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li><a href="api/generated/openstef_beam.benchmarking.SimpleTargetProvider.html#openstef_beam.benchmarking.SimpleTargetProvider">SimpleTargetProvider (class in openstef_beam.benchmarking)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.Chronos2.html#openstef_foundation_models.models.Chronos2.SMALL">SMALL (openstef_foundation_models.models.Chronos2 attribute)</a>
 </li>
       <li><a href="api/generated/openstef_core.types.EnergyComponentType.html#openstef_core.types.EnergyComponentType.SOLAR">SOLAR (openstef_core.types.EnergyComponentType attribute)</a>
 </li>
@@ -4077,6 +4284,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="api/generated/openstef_beam.backtesting.BacktestPipeline.html#openstef_beam.backtesting.BacktestPipeline.start">start (openstef_beam.backtesting.BacktestPipeline attribute)</a>
 </li>
       <li><a href="api/generated/openstef_core.mixins.Stateful.html#openstef_core.mixins.Stateful">Stateful (class in openstef_core.mixins)</a>
+</li>
+      <li><a href="api/generated/openstef_foundation_models.models.CheckpointVariant.html#openstef_foundation_models.models.CheckpointVariant.STATIC">STATIC (openstef_foundation_models.models.CheckpointVariant attribute)</a>
 </li>
       <li><a href="api/generated/openstef_models.utils.data_split.stratified_train_test_split.html#openstef_models.utils.data_split.stratified_train_test_split">stratified_train_test_split() (in module openstef_models.utils.data_split)</a>
 </li>
@@ -4111,6 +4320,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="api/generated/openstef_core.datasets.ForecastInputDataset.html#openstef_core.datasets.ForecastInputDataset.target_column">(openstef_core.datasets.ForecastInputDataset attribute)</a>
 </li>
+        <li><a href="api/generated/openstef_foundation_models.presets.ForecastingWorkflowConfig.html#openstef_foundation_models.presets.ForecastingWorkflowConfig.target_column">(openstef_foundation_models.presets.ForecastingWorkflowConfig attribute)</a>
+</li>
         <li><a href="api/generated/openstef_meta.presets.EnsembleForecastingWorkflowConfig.html#openstef_meta.presets.EnsembleForecastingWorkflowConfig.target_column">(openstef_meta.presets.EnsembleForecastingWorkflowConfig attribute)</a>
 </li>
         <li><a href="api/generated/openstef_models.models.BaseForecastingModel.html#openstef_models.models.BaseForecastingModel.target_column">(openstef_models.models.BaseForecastingModel attribute)</a>
@@ -4140,6 +4351,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="api/generated/openstef_models.presets.ForecastingWorkflowConfig.html#openstef_models.presets.ForecastingWorkflowConfig.temperature_column">(openstef_models.presets.ForecastingWorkflowConfig attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider">TensorRTProvider (class in openstef_foundation_models.inference)</a>
+</li>
       <li><a href="api/generated/openstef_core.utils.timedelta_from_isoformat.html#openstef_core.utils.timedelta_from_isoformat">timedelta_from_isoformat() (in module openstef_core.utils)</a>
 
       <ul>
@@ -4154,10 +4367,10 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="api/generated/openstef_core.datasets.TimeSeriesDataset.html#openstef_core.datasets.TimeSeriesDataset">TimeSeriesDataset (class in openstef_core.datasets)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/openstef_core.transforms.TimeSeriesTransform.html#openstef_core.transforms.TimeSeriesTransform">TimeSeriesTransform (class in openstef_core.transforms)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/openstef_core.exceptions.TimeSeriesValidationError.html#openstef_core.exceptions.TimeSeriesValidationError">TimeSeriesValidationError (class in openstef_core.exceptions)</a>
 </li>
       <li><a href="api/generated/openstef_beam.evaluation.SubsetMetric.html#openstef_beam.evaluation.SubsetMetric.timestamp">timestamp (openstef_beam.evaluation.SubsetMetric attribute)</a>
@@ -4170,6 +4383,16 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="api/generated/openstef_core.types.LeadTime.html#openstef_core.types.LeadTime.to_hours">to_hours() (openstef_core.types.LeadTime method)</a>
 </li>
+      <li><a href="api/generated/openstef_foundation_models.inference.CoreMLProvider.html#openstef_foundation_models.inference.CoreMLProvider.to_ort">to_ort() (openstef_foundation_models.inference.CoreMLProvider method)</a>
+
+      <ul>
+        <li><a href="api/generated/openstef_foundation_models.inference.CpuProvider.html#openstef_foundation_models.inference.CpuProvider.to_ort">(openstef_foundation_models.inference.CpuProvider method)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.CudaProvider.html#openstef_foundation_models.inference.CudaProvider.to_ort">(openstef_foundation_models.inference.CudaProvider method)</a>
+</li>
+        <li><a href="api/generated/openstef_foundation_models.inference.TensorRTProvider.html#openstef_foundation_models.inference.TensorRTProvider.to_ort">(openstef_foundation_models.inference.TensorRTProvider method)</a>
+</li>
+      </ul></li>
       <li><a href="api/generated/openstef_core.datasets.ForecastDataset.html#openstef_core.datasets.ForecastDataset.to_pandas">to_pandas() (openstef_core.datasets.ForecastDataset method)</a>
 
       <ul>
@@ -4372,8 +4595,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -4407,7 +4630,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
 </p></div>
       
     </div>
