@@ -142,6 +142,8 @@ The callback handles:
 - **Model versioning**: each training run produces a new model version in the MLflow registry.
 - **Model reuse**: if a recently trained model exists and ``model_reuse_enable=True``, the workflow skips retraining.
 - **Model selection**: optionally compares new models against previous versions using a configurable metric.
+- **Version provenance**: stored models are tagged with the OpenSTEF version that produced them, under the ``openstef_version`` tag (``OPENSTEF_VERSION_TAG`` in ``openstef_core.versioning``).
+- **Version compatibility**: a stored model is only loaded if its ``openstef_version`` tag has the same major and minor version as the installed OpenSTEF. Models with a missing or incompatible tag raise :class:`~openstef_core.exceptions.OpenSTEFVersionCompatibilityError` (a subclass of :class:`~openstef_core.exceptions.ModelLoadingError`) when loaded; the callback logs a warning and skips such models. After upgrading OpenSTEF, expect models from earlier releases to be retrained.
 
 This mechanism works identically across all three deployment strategies. Whether you run in a notebook or a distributed queue, the same callback persists and retrieves models.
 
